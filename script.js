@@ -78,6 +78,13 @@
         setDrawerOpen(false);
       }
     });
+
+    document.addEventListener('click', (event) => {
+      const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      if (expanded && !mobileDrawer.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+        setDrawerOpen(false);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -98,10 +105,12 @@
      ------------------------------------------------------------------------ */
   const scrollProgress = document.getElementById('scroll-progress');
   const floatingDock = document.getElementById('floating-hire-dock');
-  const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link'));
-  const observedSections = navLinks
+  const contactSection = document.getElementById('contact');
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link, .mobile-nav .mobile-nav-link'));
+  const observedSections = Array.from(document.querySelectorAll('.primary-nav .nav-link'))
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
+  let contactInView = false;
 
   function updateScrollEffects() {
     const scrollTop = window.scrollY;
@@ -111,12 +120,23 @@
       scrollProgress.style.width = `${progress.toFixed(1)}%`;
     }
     if (floatingDock) {
-      floatingDock.classList.toggle('is-visible', scrollTop > 420);
+      floatingDock.classList.toggle('is-visible', scrollTop > 420 && !contactInView);
     }
   }
 
   window.addEventListener('scroll', updateScrollEffects, { passive: true });
   updateScrollEffects();
+
+  if ('IntersectionObserver' in window && contactSection && floatingDock) {
+    const contactObserver = new IntersectionObserver(
+      (entries) => {
+        contactInView = entries[0].isIntersecting;
+        updateScrollEffects();
+      },
+      { threshold: 0.15 }
+    );
+    contactObserver.observe(contactSection);
+  }
 
   if ('IntersectionObserver' in window && observedSections.length > 0) {
     const navObserver = new IntersectionObserver(
