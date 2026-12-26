@@ -1,0 +1,16 @@
+{
+  "name": "Aman Bhatt — Java & Full-Stack Developer Portfolio",
+  "short_name": "Aman Bhatt",
+  "description": "Portfolio and interactive CV of Aman Bhatt, Java & Full-Stack Software Developer based in Dehradun, India.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
